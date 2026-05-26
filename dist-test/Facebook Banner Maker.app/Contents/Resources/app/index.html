@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161616">
+  <meta name="description" content="Crea banner social e Google Display offline da Chrome OS e macOS.">
+  <title>Facebook Banner Maker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/app-icon.png">
+  <link rel="apple-touch-icon" href="assets/icons/app-icon.png">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="controls" aria-label="Controlli banner">
+      <header class="brand">
+        <img src="assets/icons/app-icon.png" alt="" width="40" height="40">
+        <div>
+          <h1>Facebook Banner Maker</h1>
+          <p id="install-status">Pronto offline</p>
+        </div>
+      </header>
+
+      <div class="field">
+        <label for="channel">Canale</label>
+        <select id="channel">
+          <option>Social</option>
+          <option>Google Display</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="hook">Hook</label>
+        <textarea id="hook" rows="4">La soluzione semplice per migliorare la tua routine.</textarea>
+      </div>
+
+      <div class="field">
+        <label for="bullets">Bullets</label>
+        <textarea id="bullets" rows="4">Beneficio principale
+Attivazione veloce
+Nessuna complicazione</textarea>
+      </div>
+
+      <div class="field">
+        <label for="bridge">Bridge line</label>
+        <input id="bridge" value="Scopri tutti i dettagli in pochi secondi.">
+      </div>
+
+      <div class="field">
+        <label for="cta">Call To Action</label>
+        <input id="cta" value="SCOPRILO ORA">
+      </div>
+
+      <div class="control-grid">
+        <div class="panel">
+          <div class="field compact">
+            <label for="cta_preset">Stile CTA</label>
+            <select id="cta_preset">
+              <option value="Inset">Tasto</option>
+              <option value="Full">Fascia completa</option>
+            </select>
+          </div>
+          <div class="field compact">
+            <label for="font_family">Font</label>
+            <select id="font_family">
+              <option>Montserrat</option>
+              <option>Poppins</option>
+              <option>Inter</option>
+              <option>Roboto</option>
+              <option>Lato</option>
+              <option>Oswald</option>
+              <option>Playfair Display</option>
+              <option>Merriweather</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel swatches" aria-label="Colori">
+          <label>
+            <span>Sfondo</span>
+            <input id="background_color" type="color" value="#f0f0f0">
+          </label>
+          <label>
+            <span>CTA</span>
+            <input id="cta_background_color" type="color" value="#ff2933">
+          </label>
+          <label>
+            <span>Testo</span>
+            <input id="cta_text_color" type="color" value="#ffffff">
+          </label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="reset" type="button">Reset</button>
+        <button id="download_active" type="button">Esporta attivo</button>
+        <button id="download_all" type="button">Esporta tutti</button>
+      </div>
+
+      <p id="warnings" class="warnings" aria-live="polite"></p>
+    </aside>
+
+    <section class="workspace" aria-label="Anteprima banner">
+      <div class="topbar">
+        <div id="tabs" class="tabs" role="tablist" aria-label="Formati"></div>
+        <button id="install" class="install hidden" type="button">Installa</button>
+      </div>
+      <div class="preview-frame">
+        <canvas id="preview" aria-label="Anteprima del banner"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="static/app.js" defer></script>
+</body>
+</html>
